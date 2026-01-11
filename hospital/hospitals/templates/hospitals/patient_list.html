@@ -1,0 +1,9 @@
+{% extends 'hospitals/base.html' %}
+{% block content %}
+<h3>Patients</h3>
+<ul>
+{% for p in patients %}
+<li>{{ p.name }} - {{ p.age }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

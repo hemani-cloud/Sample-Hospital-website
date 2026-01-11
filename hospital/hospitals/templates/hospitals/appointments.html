@@ -1,0 +1,30 @@
+{% extends 'hospitals/base.html' %}
+{% block content %}
+<h3>Appointments</h3>
+
+<form method="post">
+{% csrf_token %}
+<select name="doctor">
+{% for d in doctors %}
+<option value="{{ d.id }}">{{ d.name }}</option>
+{% endfor %}
+</select>
+
+<select name="patient">
+{% for p in patients %}
+<option value="{{ p.id }}">{{ p.name }}</option>
+{% endfor %}
+</select>
+
+<input type="date" name="date">
+<button>Book</button>
+</form>
+
+<hr>
+
+<ul>
+{% for a in Appointments %}
+<li>{{ a.patient }} → {{ a.doctor }} on {{ a.date }}</li>
+{% endfor %}
+</ul>
+{% endblock %}
